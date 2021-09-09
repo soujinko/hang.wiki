@@ -162,7 +162,62 @@ Winston과 PM2로 로그를 관리하고 info, error, exception 세 단계로 �
 <img width="300" src="https://user-images.githubusercontent.com/78771384/132133536-6489d775-25c5-4ac8-b62d-e7f6b9d0e747.PNG">
 </p>
 
+## Test Code
+제대로 된 unit test를 목표로 테스트 코드를 작성 중이다. Dependency Injection을 위해 기존 함수를 수정하며 진행했고, 결과적으로 모든 의존성을 잘라내고 직접 주입할 수 있게 되었다.
 
+* 함수에 의존성을 주입하는 예(수정 전)
+```javascript
+import { connection } from '../models/db.js'
+import jwt from 'jswonwebtoken'
+import dotenv from 'dotenv'
 
+dotenv.config()
+
+const verification = (req, res, next) => {
+  ...
+}
+```
+* 함수에 의존성을 주입하는 예(수정 후)
+```javascript
+import dotenv from 'dotenv'
+
+dotenv.config()
+
+const verification = (req, res, next, connection, jwt) => {
+  ...
+}
+```
+
+* 테스트 코드를 작성하는 예(middleware/verification)
+```javascript
+// jwt 만료 && 변형되지 않음 && refresh 유효한 경우
+it('middleware/verification case 4', async() => {
+  const connection = {
+    beginTransaction: () => {},
+    query:jest.fn().mockReturnValue([[{refreshToken:'refresh'}]]),
+    release: () => {}
+  }
+  const req = { 
+    cookies: {jwt:'user', refresh: 'refresh'}, 
+    headers: {token:'user'}}
+  const res = {
+    status: code => ({
+      cookie: (tokenType, option, algorithm) => ({
+        json: data => ({code, tokenType, option, algorithm, data})
+      })
+    }),
+  };
+  const next = jest.fn()
+  const jwt = {
+    verify: jest.fn().mockReturnValueOnce(new Error()).mockReturnValue(1),
+    sign: () => {}
+  }
+  
+  const result = await verification(req, res, next, connection, jwt)
+  
+  expect(next).toHaveBeenCalledTimes(0)
+  expect(result.code).toBe(307)
+})
+```
 
 
