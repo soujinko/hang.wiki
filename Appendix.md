@@ -50,19 +50,19 @@ https://security.stackexchange.com/questions/193351/in-2018-what-is-the-recommen
 ****
 * 간단한 Pub/Sub 구현 테스트
 <p align="center">
-<img width="290" src="https://user-images.githubusercontent.com/78771384/132133655-4de869fd-f99a-496c-826a-07a41540b9e1.PNG">
+<img width="400" src="https://user-images.githubusercontent.com/78771384/132133655-4de869fd-f99a-496c-826a-07a41540b9e1.PNG">
 </p>
 
 * Redis-Adapter의 작동 원리
 <p align="center">
-<img width="290" src="https://user-images.githubusercontent.com/78771384/132133658-d8be9aba-43d6-42d9-9cc3-de5d192829b8.PNG">
+<img width="400" src="https://user-images.githubusercontent.com/78771384/132133658-d8be9aba-43d6-42d9-9cc3-de5d192829b8.PNG">
 </p>
 
 분리된 프로세스에서 소켓이 다른 프로세스와 연결된 소켓과도 통신할 수 있도록 Redis의 Pub/Sub을 통해서 모든 신호를 주고 받게 된다.
 
 * Redis-Adapter의 source code(Pub/Sub)
 <p align="center">
-<img width="360" src="https://user-images.githubusercontent.com/78771384/132133659-d9671dfe-78dc-4655-854e-875f9dfe154a.PNG">
+<img width="450" src="https://user-images.githubusercontent.com/78771384/132133659-d9671dfe-78dc-4655-854e-875f9dfe154a.PNG">
 </p>
 
 ## PM2의 로드 밸런싱 테스트
@@ -70,12 +70,12 @@ https://security.stackexchange.com/questions/193351/in-2018-what-is-the-recommen
 ****
 * 클러스터 모드 적용 전
 <p align="center">
-<img width="360" src="https://user-images.githubusercontent.com/78771384/132133882-b954b308-a4b3-49ca-8705-c668bce0088e.PNG">
+<img width="460" src="https://user-images.githubusercontent.com/78771384/132133882-b954b308-a4b3-49ca-8705-c668bce0088e.PNG">
 </p>
 
 * 클러스터 적용 후. 정상작동 확인
 <p align="center">
-<img width="360" src="https://user-images.githubusercontent.com/78771384/132133881-0c9cd40b-9dcc-42b5-8383-1b9c0791f17f.PNG">
+<img width="460" src="https://user-images.githubusercontent.com/78771384/132133881-0c9cd40b-9dcc-42b5-8383-1b9c0791f17f.PNG">
 </p>
 
 ## XSS Filter & Request limit
