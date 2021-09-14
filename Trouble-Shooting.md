@@ -14,7 +14,7 @@ XSS방어시 데이터를 입력 받는 부분에서 필터링하면 되지 않�
 ```javascript
 const purifier = async(body) => {
   for (let prop of Object.keys(body)) {
-    body[prop] = await sanitize(req.body[prop])
+    body[prop] = await sanitize(body[prop])
   }
   return body
 }
