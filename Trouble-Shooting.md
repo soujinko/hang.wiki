@@ -26,9 +26,11 @@ const purifier = async(body) => {
 const purifier = async(body) => {
   if (!body) return
   for (let prop of Object.keys(body)) {
-    if (typeof prop === 'string') body[prop] = await sanitize(req.body[prop])
-    else if (typeof prop === 'object') {
-      body[prop] = await purifier(prop)
+    if (typeof body[prop] === 'string'){ 
+      if (body[prop] !== '0') body[prop] = await sanitize(body[prop])
+    }
+    else if (typeof body[prop] == 'object') {
+      body[prop] = await purifier(body[prop])
     }
   }
   return body
@@ -46,11 +48,11 @@ const { sanitize } = DOMPurify(window)
 const purifier = async(body) => {
   if (!body) return
   for (let prop of Object.keys(body)) {
-    if (typeof prop === 'string') 
-    // 성별을 0과 1로 처리하고 있는데 0을 자동으로 삭제시켜서 추가했다.
-    if (body[prop] !== '0') body[prop] = await sanitize(req.body[prop])
-    else if (typeof prop === 'object') {
-      body[prop] = await purifier(prop)
+    if (typeof body[prop] === 'string'){ 
+      if (body[prop] !== '0') body[prop] = await sanitize(body[prop])
+    }
+    else if (typeof body[prop] == 'object') {
+      body[prop] = await purifier(body[prop])
     }
   }
   return body
@@ -61,9 +63,6 @@ const xssFilter = async(req, res, next) => {
   if (sanitized) req.body = sanitized
   next()
 }
-
-export default xssFilter
-
 ```
 
 ## Chat
