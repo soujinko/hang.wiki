@@ -36,7 +36,9 @@ const purifier = async(body) => {
   return body
 }
 ```
-여전히 부족하다. [Object object]가 문자열로 반환되고 있고, root에서 미들웨어로 사용하려면 res.locals에 값을 담아야할 것 같다. 현재는 필요한 라우터마다 라우터 콜백 앞에 미들웨어로 붙여둔 상태이다. 추후 개선할 예정이다.
+~~여전히 부족하다. [Object object]가 문자열로 반환되고 있고, root에서 미들웨어로 사용하려면 res.locals에 값을 담아야할 것 같다. 현재는 필요한 라우터마다 라우터 콜백 앞에 미들웨어로 붙여둔 상태이다. 추후 개선할 예정이다.~~
+* 개선 완료
+모든 depth에 대해서 정확히 필터링 된 값을 반환하도록 수정
 * 전체 코드
 ```javascript
 import { JSDOM } from 'jsdom'
