@@ -42,18 +42,32 @@ Double-Submit-Cookie방식으로 구현했다. 확장성을 고려했을 때, �
 ## XSS
 helmet은 x-xss-filter를 0, 즉 비활성화 시킨다. 왜냐면 대부분의 브라우저가 xss filter관리를 종료한다고 선언했기 때문이다. 브라우저단에서 실시하는 xss방어는 불안정함을 너무 많이 일으킨다고 한다. 그러므로 대체 방어수단이 필요하다.
 
-기본적으로 프론트에서 사용한 react는 XSS에 대한 어느정도의 대처가 된다고 한다. 물론 완벽하지는 않고 디테일하게 손을 봐야하지만 백엔드가 담당한 영역이 아니라서 자세한 정보는 알 수 없었다. 내가 처리한 방식은 DOMPurify를 이용해 재귀적으로 request body 의 모든 영역을 필터링하는 것이다. 
+기본적으로 프론트에서 사용한 react는 XSS에 대한 어느정도의 대처가 된다고 한다. 물론 완벽하지는 않고 디테일하게 손을 봐야하지만 백엔드가 담당한 영역이 아니라서 자세한 정보는 알 수 없었다. 내가 처리한 방식은 DOMPurify를 이용해 재귀적으로 request body 의 모든 영역을 필터링하는 것이다.
+
 ```javascript
+import { JSDOM } from 'jsdom'
+import DOMPurify from 'dompurify'
+
+const { window } = new JSDOM('')
+const { sanitize } = DOMPurify(window)
+
 const purifier = async(body) => {
   if (!body) return
   for (let prop of Object.keys(body)) {
-    if (typeof prop === 'string') 
-      body[prop] = await sanitize(req.body[prop])
-    else if (typeof prop === 'object') {
-      body[prop] = await purifier(prop)
+    if (typeof body[prop] === 'string'){ 
+      if (body[prop] !== '0') body[prop] = await sanitize(body[prop])
+    }
+    else if (typeof body[prop] === 'object') {
+      body[prop] = await purifier(body[prop])
     }
   }
   return body
+}
+
+const xssFilter = async(req, res, next) => {
+  const sanitized = await purifier(req.body)
+  if (sanitized) req.body = sanitized
+  next()
 }
 ```
 이를 미들웨어로 구현해 필요한 라우터마다 배치하는 식으로 문제를 해결했다.
